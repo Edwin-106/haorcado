@@ -1,0 +1,70 @@
+import random
+
+# Lista de palabras posibles
+lista_palabras = ["python", "programacion", "desarrollo", "juego", "ahorcado", "computadora", "algoritmo"]
+
+# Frases motivacionales y burlonas
+frases_motivacion = [
+    "¡Vamos! Tú puedes 💪",
+    "¡No te rindas! 😤",
+    "¡Estás cerca! 🔍",
+    "¡Piensa como un programador! 👨‍💻",
+    "¡Esa letra fue como un push sin bugs! 🚀"
+]
+
+frases_burlonas = [
+    "¿En serio elegiste esa letra? 😅",
+    "Tu teclado se está riendo de ti. 😂",
+    "La suerte no está de tu lado... 🎲",
+    "Hasta un loro lo haría mejor 🦜",
+    "¿Estás jugando o adivinando letras al azar? 🤨"
+]
+
+# Elegir palabra secreta aleatoria
+palabra_secreta = random.choice(lista_palabras)
+intentos = len(palabra_secreta)
+letras_adivinadas = []
+
+# Mensaje inicial
+print("🎮 Bienvenido al juego del Ahorcado de edwin🎮")
+print(f"Tienes {intentos} vidas para adivinar la palabra.")
+
+# Mostrar guiones bajos
+print("Palabra:", " ".join(["_" for _ in palabra_secreta]))
+
+# Bucle principal del juego
+while intentos > 0:
+    letra = input("Ingresa una letra: ").strip().lower()
+
+    if not letra.isalpha() or len(letra) != 1:
+        print("⚠️ Ingresa solo una letra válida.")
+        continue
+
+    if letra in letras_adivinadas:
+        print(f"⚠️ Ya adivinaste la letra '{letra}'. Intenta con otra.")
+        continue
+
+    letras_adivinadas.append(letra)
+
+    if letra in palabra_secreta:
+        print("✅ ¡Correcto!")
+        print(random.choice(frases_motivacion))
+    else:
+        intentos -= 1
+        print(f"❌ Incorrecto. Te quedan {intentos} vidas.")
+        print(random.choice(frases_burlonas))
+
+    # Mostrar palabra parcialmente descubierta
+    palabra_mostrada = " ".join([l if l in letras_adivinadas else "_" for l in palabra_secreta])
+    print("Palabra:", palabra_mostrada)
+    print("Letras adivinadas:", ", ".join(letras_adivinadas))
+    print("-" * 40)
+
+    # Verificar si ganó
+    if all(letra in letras_adivinadas for letra in set(palabra_secreta)):
+        print(f"🎉 ¡Felicidades! Has adivinado la palabra: {palabra_secreta}")
+        break
+
+# Verificar si perdió
+if intentos == 0:
+    print(f"💀 Perdiste. La palabra era: {palabra_secreta}")
